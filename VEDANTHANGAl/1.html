@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!!! VEDANTHANGAL - ECOSYSTEM CORRUPTION DETECTED !!!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --text-color: #d4d4d4;
+            --accent-color: #00ff9d;
+            --danger-color: #ff0055;
+            --secondary-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+        
+        /* Static noise overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: url(https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2lnMndmbXJmdnV3bWUwZG1mYjl5cXBkNm9tMXBnZ2k1aDF2anN0cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/NB8xVA9DUCTKUhLsot/giphy.gif);
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .glitch {
+            font-family: 'Rubik Mono One', sans-serif;
+            position: relative;
+            color: var(--accent-color);
+            text-shadow: 0 0 5px var(--accent-color), 0 0 10px var(--accent-color);
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
+        }
+        .glitch::before {
+            left: -2px;
+            text-shadow: 1px 0 var(--danger-color);
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: 2px;
+            text-shadow: -1px 0 #00a0b0;
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 60px, 0); }
+            10% { clip: rect(40px, 9999px, 40px, 0); }
+            /* ... add more steps */
+            100% { clip: rect(50px, 9999px, 100px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(25px, 9999px, 90px, 0); }
+            /* ... add more steps */
+            100% { clip: rect(80px, 9999px, 20px, 0); }
+        }
+        @keyframes glitch-skew {
+            0% { transform: skewX(0); }
+            10% { transform: skewX(5deg); }
+            60% { transform: skewX(-3deg); }
+            100% { transform: skewX(0); }
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+        }
+        
+        .content-box {
+            background-color: var(--secondary-bg);
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color), inset 0 0 10px rgba(0, 255, 157, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+        .content-box:hover {
+            transform: scale(1.02) rotate(0.5deg) !important;
+            box-shadow: 0 0 25px var(--accent-color), inset 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+        .danger-box {
+             background-color: rgba(255, 0, 85, 0.05);
+             border: 2px solid var(--danger-color);
+             box-shadow: 0 0 15px var(--danger-color);
+        }
+
+        .terminal-code {
+            background-color: #000;
+            border-left: 3px solid var(--accent-color);
+            padding: 1rem;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #eee;
+        }
+        
+        .blinking-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-200">
+
+    <header class="p-6 md:p-10 text-center border-b-4 border-dashed border-danger-color">
+        <h1 class="text-4xl md:text-6xl glitch" data-text="ECOSYSTEM IN CRISIS">ECOSYSTEM IN CRISIS</h1>
+        <p class="text-xl md:text-2xl mt-4 text-gray-400">[[ Vedanthangal Bird Sanctuary // STATUS: CATASTROPHIC DECLINE ]]</p>
+    </header>
+
+    <main class="p-4 md:p-8">
+
+        <section id="decline" class="text-center mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="danger-box rounded-lg p-8 transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                    <p class="text-8xl font-black text-danger-color" style="text-shadow: 0 0 10px var(--danger-color);">78%</p>
+                    <p class="text-2xl font-bold mt-2 text-white">DROP: BIRD POPULATION</p>
+                    <p class="text-lg text-gray-400">[2022-2023 // DATA CORRUPTION IMMINENT]</p>
+                </div>
+                <div class="danger-box rounded-lg p-8 transform rotate-2 hover:rotate-0 transition-transform duration-300">
+                    <p class="text-8xl font-black text-danger-color" style="text-shadow: 0 0 10px var(--danger-color);">41%</p>
+                    <p class="text-2xl font-bold mt-2 text-white">SPECIES VANISHED</p>
+                    <p class="text-lg text-gray-400">[BIODIVERSITY CASCADE FAILURE]</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="charts" class="mb-16">
+             <div class="content-box rounded-lg shadow-lg p-6 transform rotate-1">
+                <h2 class="text-3xl font-bold text-center mb-2 glitch" data-text="A SANCTUARY IN PERIL">A SANCTUARY IN PERIL</h2>
+                <p class="text-center text-gray-400 max-w-3xl mx-auto mb-8">[ANNUAL CENSUS DATA] reveals catastrophic collapse. Ecological health matrix shows critical failure. Avian entities rerouting to unknown vectors.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="w-full">
+                        <h3 class="text-xl font-bold text-center mb-4 text-accent-color">// POPULATION COLLAPSE [2022 vs 2023]</h3>
+                        <div class="chart-container"><canvas id="populationChart"></canvas></div>
+                    </div>
+                    <div class="w-full">
+                        <h3 class="text-xl font-bold text-center mb-4 text-accent-color">// SPECIES DIVERSITY DEGRADATION</h3>
+                        <div class="chart-container"><canvas id="speciesChart"></canvas></div>
+                         <p class="text-center text-sm text-gray-500 mt-2">SYS.LOG: 34 of 83 species non-responsive in 2023.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="causes" class="mb-16">
+            <div class="content-box rounded-lg shadow-lg p-6 transform -rotate-1">
+                <h2 class="text-3xl font-bold text-center mb-2 glitch" data-text="WHY ARE THE BIRDS VANISHING?">WHY ARE THE BIRDS VANISHING?</h2>
+                <p class="text-center text-gray-400 max-w-3xl mx-auto mb-8">> Analyzing fault vectors... Toxic combination of three critical failures detected. Ecosystem integrity compromised.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                    <div class="text-center p-6 bg-gray-900 rounded-lg border-l-8 border-[#EB6841] transform hover:scale-105 transition-transform duration-300">
+                        <p class="text-6xl mb-4 animate-pulse">💧</p>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Hydrological Stress</h3>
+                        <p class="text-gray-400">FAULT: Maduranthakam lake [PRIMARY FEEDING GROUND] left empty. Poorly timed desilting process. Vector: Starvation. Result: Birds did not arrive.</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-900 rounded-lg border-l-8 border-danger-color transform hover:scale-105 transition-transform duration-300">
+                        <p class="text-6xl mb-4 animate-bounce">☢️</p>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Industrial Pollution</h3>
+                        <p class="text-gray-400">FAULT: Pharmaceutical factory contamination. Ground/surface water poisoned with industrial solvents. Vector: Toxicity. Result: Food chain collapse.</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-900 rounded-lg border-l-8 border-[#EDC951] transform hover:scale-105 transition-transform duration-300">
+                        <p class="text-6xl mb-4 animate-spin">🌳</p>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Habitat Degradation</h3>
+                        <p class="text-gray-400">FAULT: Illegal industrial encroachment within 5km buffer. Deforestation/overgrazing active. Vector: Destruction. Result: Nesting & safety zones compromised.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hope" class="mb-16">
+             <div class="bg-gradient-to-r from-danger-color to-[#EDC951] text-white rounded-lg shadow-lg p-8 transform rotate-1">
+                   <h2 class="text-3xl font-bold text-center mb-4 glitch" data-text="[RECOVERY PROTOCOL INITIATED]">[RECOVERY PROTOCOL INITIATED]</h2>
+                   <p class="text-center max-w-3xl mx-auto mb-6">SIGNAL DETECTED: Targeted action proves effective. Restoration of Valayaputhur Lake by CSR initiative triggered immediate avian response.</p>
+                   <div class="text-center border-4 border-dashed border-white p-6 mt-4">
+                       <p class="text-6xl font-black">~2,000</p>
+                       <p class="text-5xl my-2 text-yellow-200">🐦🐦🐦🐦🐦</p>
+                       <p class="text-xl font-bold">> CONCLUSION: IF HABITAT IS RESTORED, THEY WILL RETURN. Probability: HIGH.</p>
+                   </div>
+             </div>
+        </section>
+
+        <section id="tech-deep-dive" class="mb-16">
+            <div class="content-box rounded-lg shadow-lg p-6 transform -rotate-1">
+                <h2 class="text-3xl font-bold text-center mb-8 glitch" data-text="PROJECT DECONSTRUCTION">[PROJECT DECONSTRUCTION]</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-accent-color mb-4">// ALGORITHMS_USED.log</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-white">> Random Forest Regressor</h4>
+                                <p class="text-sm text-gray-400 ml-4">TYPE: Ensemble (bagging), supervised regression.<br>PURPOSE: Predict 'Visitor_Count' from 'Month_Num', 'Region'.<br>RATIONALE: Handles non-linear relations, robust to outliers. Averages predictions from multiple decision trees for stability.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">> Seasonal Decomposition [DEPRECATED]</h4>
+                                <p class="text-sm text-gray-400 ml-4">TYPE: Time series decomposition.<br>PURPOSE: Isolate trend, seasonality, residuals.<br>STATUS: ERROR - Insufficient data (requires >2 cycles). Task aborted.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-accent-color mb-4">// TOOLS_&_LIBRARIES.bin</h3>
+                        <ul class="list-disc list-inside text-gray-400 space-y-1">
+                            <li><code class="text-white">pandas</code>: Data cleaning, aggregation</li>
+                            <li><code class="text-white">numpy</code>: Numeric computations</li>
+                            <li><code class="text-white">matplotlib/seaborn</code>: Visualization routines</li>
+                            <li><code class="text-white">sklearn</code>: Modeling, encoding, data splitting</li>
+                            <li><code class="text-white">statsmodels</code>: [OPTIONAL] Time series analysis</li>
+                        </ul>
+                         <h3 class="text-2xl font-bold text-accent-color mt-6 mb-4">// VISUALIZATION_MATRIX</h3>
+                        <ul class="list-disc list-inside text-gray-400 space-y-1">
+                            <li><code class="text-white">Line Plot</code>: Actual vs. Predicted values</li>
+                            <li><code class="text-white">Scatter Plot</code>: Error distribution clustering</li>
+                            <li><code class="text-white">Pie Chart</code>: Proportional contribution by region</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                     <h3 class="text-2xl font-bold text-accent-color mb-4">// FAQ_MAINFRAME_QUERY</h3>
+                     <div class="space-y-2">
+                        <details class="group">
+                            <summary class="p-3 bg-black text-accent-color font-bold cursor-pointer list-none flex justify-between items-center group-hover:bg-gray-900 blinking-cursor">
+                                > Why Random Forest instead of Linear Regression?
+                                <span class="text-sm transition-transform transform group-open:rotate-90">▶</span>
+                            </summary>
+                            <div class="p-4 bg-gray-900 border-l-2 border-accent-color">
+                                <p>Random Forest excels at capturing non-linear patterns (e.g., seasonal tourist spikes) and complex feature interactions. Linear regression's assumption of a linear relationship is too rigid for this type of data. RF is also more robust to outliers and requires less preprocessing.</p>
+                            </div>
+                        </details>
+                         <details class="group">
+                            <summary class="p-3 bg-black text-accent-color font-bold cursor-pointer list-none flex justify-between items-center group-hover:bg-gray-900 blinking-cursor">
+                                > How would you improve this model?
+                                <span class="text-sm transition-transform transform group-open:rotate-90">▶</span>
+                            </summary>
+                            <div class="p-4 bg-gray-900 border-l-2 border-accent-color">
+                                <p class="font-bold mb-2">With more data, enhancements include:</p>
+                                <ul class="list-disc list-inside ml-4 space-y-1">
+                                    <li><strong class="text-white">Feature Engineering:</strong> Add weather data, public holidays, local events.</li>
+                                    <li><strong class="text-white">Hyperparameter Tuning:</strong> Optimize tree depth, number of estimators, etc.</li>
+                                    <li><strong class="text-white">Advanced Ensembling:</strong> Combine with XGBoost or Gradient Boosting.</li>
+                                     <li><strong class="text-white">Cross-Validation:</strong> Ensure the model generalizes well to new data.</li>
+                                </ul>
+                            </div>
+                        </details>
+                         <details class="group">
+                            <summary class="p-3 bg-black text-accent-color font-bold cursor-pointer list-none flex justify-between items-center group-hover:bg-gray-900 blinking-cursor">
+                                > How do you evaluate predictions?
+                                <span class="text-sm transition-transform transform group-open:rotate-90">▶</span>
+                            </summary>
+                            <div class="p-4 bg-gray-900 border-l-2 border-accent-color">
+                                <p>Key metrics include:</p>
+                                <ul class="list-disc list-inside ml-4 space-y-1">
+                                    <li><strong class="text-white">RMSE (Root Mean Squared Error):</strong> Measures error in original units (e.g., number of visitors).</li>
+                                     <li><strong class="text-white">MSE (Mean Squared Error):</strong> Penalizes larger errors more heavily.</li>
+                                    <li><strong class="text-white">R² (R-squared):</strong> Indicates the proportion of variance in the data explained by the model (closer to 1 is better).</li>
+                                </ul>
+                                <pre class="terminal-code mt-4"><code>from sklearn.metrics import mean_squared_error, r2_score
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+r2 = r2_score(y_test, y_pred)</code></pre>
+                            </div>
+                        </details>
+                         <details class="group">
+                            <summary class="p-3 bg-black text-accent-color font-bold cursor-pointer list-none flex justify-between items-center group-hover:bg-gray-900 blinking-cursor">
+                                > What if a new region is added?
+                                 <span class="text-sm transition-transform transform group-open:rotate-90">▶</span>
+                            </summary>
+                            <div class="p-4 bg-gray-900 border-l-2 border-accent-color">
+                               <p>For new categorical features (like a new region), the model must be retrained. To handle this dynamically during preprocessing, use Scikit-learn's <code class="text-white">OneHotEncoder</code> with the <code class="text-white">handle_unknown='ignore'</code> parameter. This allows the model to process new categories without throwing an error, although it won't be able to use that specific new information for prediction until retrained.</p>
+                            </div>
+                        </details>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="photo-gallery">
+            <h2 class="text-3xl font-bold text-center mb-8 glitch" data-text="ARCHIVED VISUAL DATA">[ARCHIVED VISUAL DATA]</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_01 ]</div>
+                
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_02 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_03 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_04 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_05 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_06 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_07 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_08 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_09 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_10 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_11 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_12 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_13 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_14 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_15 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_16 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_17 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_18 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 -rotate-1">[ IMAGE_SLOT_19 ]</div>
+
+                <div class="w-full h-48 bg-secondary-bg border-2 border-dashed border-gray-600 flex items-center justify-center text-gray-500 transform hover:border-accent-color hover:text-accent-color transition-all duration-300 rotate-1">[ IMAGE_SLOT_20 ]</div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="p-4 text-center mt-8 border-t-4 border-dashed border-danger-color">
+        <p class="text-gray-500">This report is based on "Revitalizing Vedanthangal". Concerted effort is required to restore India's oldest bird sanctuary. [END TRANSMISSION]</p>
+    </footer>
+
+    <script>
+        // Chart.js configuration
+        Chart.defaults.color = '#d4d4d4';
+        Chart.defaults.borderColor = 'rgba(0, 255, 157, 0.2)';
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+
+        const populationData = {
+            labels: ['2022', '2023'],
+            datasets: [{
+                label: 'Total Bird Count',
+                data: [44972, 9703],
+                backgroundColor: ['#00a0b0', 'var(--danger-color)'],
+                borderColor: ['#00ff9d', '#ff0055'],
+                borderWidth: 2,
+                borderRadius: 5,
+            }]
+        };
+
+        const populationConfig = {
+            type: 'bar',
+            data: populationData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: 'var(--text-color)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    x: {
+                        ticks: { color: 'var(--text-color)', font: { weight: 'bold' } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('populationChart'), populationConfig);
+
+        const speciesData = {
+            labels: ['Species Lost', 'Species Remaining'],
+            datasets: [{
+                label: 'Number of Species',
+                data: [34, 49],
+                backgroundColor: ['var(--danger-color)', '#00a0b0'],
+                borderColor: 'var(--bg-color)',
+                hoverOffset: 8
+            }]
+        };
+
+        const speciesConfig = {
+            type: 'doughnut',
+            data: speciesData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: 'var(--text-color)', font: { size: 14 } }
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('speciesChart'), speciesConfig);
+    </script>
+</body>
+</html>
